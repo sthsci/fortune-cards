@@ -106,7 +106,7 @@ turnable($('card'), () => live); const face = flipper($('flip'), $('card'), $('b
 
 /* ---------- save and share ---------- */
 // on its own site every stick has a small page (s/…) that gives chat apps a title and a picture, then opens the card
-const link = () => (hosted || !/^https?:$/.test(location.protocol) ? HOME || location.href.split('#')[0] : `${location.origin}${location.pathname.replace(/[^/]*$/, '')}s/${deck(k).set}${k.i + 1}.html`) + '#' + encode(k), say = t => { $('msg').textContent = t; };
+const link = () => `${hosted || !/^https?:$/.test(location.protocol) ? HOME : location.origin + location.pathname.replace(/[^/]*$/, '')}s/${deck(k).set}${k.i + 1}.html#${encode(k)}`, say = t => { $('msg').textContent = t; };
 async function png(rear = face.on) { const cv = document.createElement('canvas'), file = () => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(Error('no image')), 'image/png')); if (rear) { await Card.fonts(k); Card.back(k, cv, 1); return file(); } const c = await Card.make(k, cv, 1, true); for (let n = 0; c.art.step(); n++) if (n % 12 === 11) await breathe(); c.finish().paint(); return file(); }
 const MIX = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 async function gif(tick = () => {}) { // the finished card comes first: chat apps use a GIF's first frame as its preview
@@ -158,6 +158,7 @@ turnable($('d-card'), () => peek); const face2 = flipper($('d-flip'), $('d-card'
 /* ---------- two languages ---------- */
 function speak() {
   const w = W(); document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-Hant'; document.title = w.title; document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
+  $('tubes').querySelectorAll('canvas').forEach((cv, q) => { const s = SETS[SHOW[q]]; cv.style.backgroundImage = `url(${thumb(s, FIRST[s.id][0])})`; }); // the finished picture, until the drawing starts
   $('tubes').querySelectorAll('small').forEach((s, i) => { s.textContent = w.sticks(SETS[SHOW[i]].deck.length); });
   $('ask').querySelectorAll('fieldset').forEach((f, i) => { f.querySelector('legend').textContent = w.ask[i][0]; f.querySelectorAll('span').forEach((s, j) => { s.textContent = w.ask[i][1][j]; }); });
   $('book').querySelectorAll('button').forEach(b => { const [s, i] = b.dataset.k.split('.').map(Number), im = b.firstChild, d = SETS[s].deck[i], e = english(d), src = thumb(SETS[s], i); im.alt = e ? `${d.t}, ${e[0]}` : d.t; if (im.getAttribute('src') !== src) im.src = src; });
