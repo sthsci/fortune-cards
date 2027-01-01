@@ -20,6 +20,8 @@ Chinese or English, either is fine. You need a GitHub account.
 
 You don't choose. The page picks a series, each equally likely, then a stick from it, with your answers making some sticks more likely.
 
+The cards stay hidden until you have drawn one; a link under your card then opens the whole set. To check or correct the cards without drawing, open [`#all`](https://sthsci.github.io/fortune-cards/#all).
+
 | Series | Sticks | Where the picture comes from |
 |---|---|---|
 | Protein | 18 | Structures from the PDB |

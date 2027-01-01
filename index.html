@@ -13,13 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<script>if (location.hash.startsWith('#card-')) document.documentElement.className = 'coming'</script>
 </head>
-<body>
+<body class="home">
 <main id="stage">
   <nav id="lang" aria-label="語言 Language"><button type="button" data-l="zh" lang="zh-Hant">中文</button><button type="button" data-l="en" lang="en">English</button></nav>
   <header><h1 lang="zh-Hant">適者生籤</h1><p class="zh">搖一支，看看今年。</p><p class="en">Survival of the Luckiest. One stick for the year ahead.</p><p class="by zh">玩法來自 <a href="https://x.com/tbsng_ktkm0923/status/2138652422793040089">N283T 的蛋白質籤</a></p><p class="by en">Idea from <a href="https://x.com/tbsng_ktkm0923/status/2138652422793040089">N283T and their protein fortune sticks</a></p></header>
-
-  <section id="v-pick"><div id="tubes"></div></section>
 
   <section id="v-form" hidden>
     <form id="slip" novalidate>
@@ -28,18 +27,18 @@
       <div class="row"><label for="bday"><span class="zh">生日</span><span class="en">Birthday</span></label><input id="bday" type="date" min="1920-01-01"></div>
       <div id="ask"></div>
       <p id="err" role="alert"></p>
-      <div class="go"><button class="main"><span class="zh">搖籤</span><span class="en">Shake</span></button><button type="button" class="link" id="b-back"><span class="zh">先不求了</span><span class="en">Not now</span></button></div>
+      <div class="go"><button class="main"><span class="zh">寫好了</span><span class="en">Ready</span></button><button type="button" class="link" id="b-back"><span class="zh">先不求了</span><span class="en">Not now</span></button></div>
       <p class="fine"><span class="zh">生日只留在這一頁。</span><span class="en">Your birthday stays on this page.</span></p>
     </form>
   </section>
 
-  <section id="v-draw" hidden>
-    <div id="table" data-s="tube" aria-hidden="true">
-      <div id="tube"><div class="sticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="can"><span lang="zh-Hant">適者生籤</span></div></div>
+  <section id="v-draw">
+    <div id="table" data-s="home" aria-hidden="true">
+      <svg id="tube" viewBox="0 0 240 500"><ellipse class="hole" cx="120" cy="176" rx="90" ry="19"/><g class="sticks"><g transform="translate(52 176) rotate(-15)"><path class="slip" d="M-8.5 60V-112Q-8.5 -118 -2.5 -118H2.5Q8.5 -118 8.5 -112V60Z"/><path class="tip" d="M-8.5 -88V-112Q-8.5 -118 -2.5 -118H2.5Q8.5 -118 8.5 -112V-88Z"/></g><g transform="translate(78 176) rotate(-8)"><path class="slip" d="M-8.5 60V-144Q-8.5 -150 -2.5 -150H2.5Q8.5 -150 8.5 -144V60Z"/><path class="tip" d="M-8.5 -120V-144Q-8.5 -150 -2.5 -150H2.5Q8.5 -150 8.5 -144V-120Z"/></g><g transform="translate(104 176) rotate(-3)"><path class="slip" d="M-8.5 60V-130Q-8.5 -136 -2.5 -136H2.5Q8.5 -136 8.5 -130V60Z"/><path class="tip" d="M-8.5 -106V-130Q-8.5 -136 -2.5 -136H2.5Q8.5 -136 8.5 -130V-106Z"/></g><g transform="translate(131 176) rotate(3)"><path class="slip" d="M-8.5 60V-152Q-8.5 -158 -2.5 -158H2.5Q8.5 -158 8.5 -152V60Z"/><path class="tip" d="M-8.5 -128V-152Q-8.5 -158 -2.5 -158H2.5Q8.5 -158 8.5 -152V-128Z"/></g><g transform="translate(158 176) rotate(8)"><path class="slip" d="M-8.5 60V-134Q-8.5 -140 -2.5 -140H2.5Q8.5 -140 8.5 -134V60Z"/><path class="tip" d="M-8.5 -110V-134Q-8.5 -140 -2.5 -140H2.5Q8.5 -140 8.5 -134V-110Z"/></g><g transform="translate(186 176) rotate(14)"><path class="slip" d="M-8.5 60V-116Q-8.5 -122 -2.5 -122H2.5Q8.5 -122 8.5 -116V60Z"/><path class="tip" d="M-8.5 -92V-116Q-8.5 -122 -2.5 -122H2.5Q8.5 -122 8.5 -116V-92Z"/></g><g transform="translate(64 176) rotate(-11)"><path class="slip" d="M-8.5 60V-90Q-8.5 -96 -2.5 -96H2.5Q8.5 -96 8.5 -90V60Z"/><path class="tip" d="M-8.5 -66V-90Q-8.5 -96 -2.5 -96H2.5Q8.5 -96 8.5 -90V-66Z"/></g><g transform="translate(91 176) rotate(-5)"><path class="slip" d="M-8.5 60V-116Q-8.5 -122 -2.5 -122H2.5Q8.5 -122 8.5 -116V60Z"/><path class="tip" d="M-8.5 -92V-116Q-8.5 -122 -2.5 -122H2.5Q8.5 -122 8.5 -116V-92Z"/></g><g transform="translate(118 176) rotate(1)"><path class="slip" d="M-8.5 60V-98Q-8.5 -104 -2.5 -104H2.5Q8.5 -104 8.5 -98V60Z"/><path class="tip" d="M-8.5 -74V-98Q-8.5 -104 -2.5 -104H2.5Q8.5 -104 8.5 -98V-74Z"/></g><g transform="translate(146 176) rotate(6)"><path class="slip" d="M-8.5 60V-120Q-8.5 -126 -2.5 -126H2.5Q8.5 -126 8.5 -120V60Z"/><path class="tip" d="M-8.5 -96V-120Q-8.5 -126 -2.5 -126H2.5Q8.5 -126 8.5 -120V-96Z"/></g><g transform="translate(174 176) rotate(11)"><path class="slip" d="M-8.5 60V-86Q-8.5 -92 -2.5 -92H2.5Q8.5 -92 8.5 -86V60Z"/><path class="tip" d="M-8.5 -62V-86Q-8.5 -92 -2.5 -92H2.5Q8.5 -92 8.5 -86V-62Z"/></g></g><path class="can" d="M30 176A90 19 0 0 0 210 176V476A90 19 0 0 1 30 476Z"/><path class="hatch" d="M168 226V456M178 225V455M187 223V453M195 221V451M202 218V448"/><path class="band" d="M30 192A90 19 0 0 0 210 192"/><path class="band" d="M30 202A90 19 0 0 0 210 202"/><path class="band" d="M30 450A90 19 0 0 0 210 450"/><path class="band" d="M30 460A90 19 0 0 0 210 460"/><circle class="seal" cx="120" cy="345" r="62"/><text x="120" y="376" text-anchor="middle" lang="zh-Hant">籤</text></svg>
       <div id="stick"><span id="st-n"></span></div>
       <div id="jiao"></div>
     </div>
-    <div id="say" aria-live="polite"><h2 tabindex="-1" id="dr-title"></h2><p id="dr-sub"></p><button class="main" id="dr-go"></button></div>
+    <div id="say" aria-live="polite"><h2 tabindex="-1" id="dr-title"></h2><p id="dr-sub"></p><button class="main" id="dr-go"><span class="zh">求一支籤</span><span class="en">Draw a stick</span></button></div>
   </section>
 
   <section id="v-card" hidden>
@@ -55,6 +54,7 @@
         <button id="b-replay"><span class="zh">再看一次</span><span class="en">Watch again</span></button>
         <button id="b-again"></button>
       </div>
+      <button class="link" id="b-book"><span class="zh">翻翻整本籤譜</span><span class="en">Look through all the sticks</span></button>
       <p id="msg" role="status"></p>
       <input id="url" readonly hidden aria-label="分享連結 Share link">
       <p class="fine" id="c-pdb"></p>
@@ -62,7 +62,7 @@
   </section>
 </main>
 
-<section id="book" aria-label="籤譜 All sticks"></section>
+<section id="book" aria-label="籤譜 All sticks" hidden></section>
 
 <section id="talk">
   <h2><span class="zh">留言</span><span class="en">Say hello</span></h2>
