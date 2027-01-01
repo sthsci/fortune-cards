@@ -1,0 +1,25 @@
+name: 指出錯誤 / Correction
+description: 詩句、解釋、科學內容或圖片有錯 / Something in a verse, an explanation, the science or a picture is wrong
+title: "[指正] "
+labels: ["correction"]
+body:
+  - type: input
+    id: stick
+    attributes:
+      label: 哪一支籤 / Which stick
+      placeholder: 例如 Protein 第一籤 / e.g. Protein no. 1
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪裡不對 / What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: 應該怎麼改 / What it should say
+  - type: textarea
+    id: source
+    attributes:
+      label: 出處 / Source
+      description: 論文、網址或書名，有的話再填 / A paper, link or book, if you have one

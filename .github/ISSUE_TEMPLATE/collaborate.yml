@@ -1,0 +1,16 @@
+name: 一起做 / Collaborate
+description: 非常歡迎加入 / Collaboration is very welcome
+title: "[一起做] "
+labels: ["collaboration"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你想做什麼 / What would you like to do
+      description: 補一支籤、改一段話、換一張圖、加一種模型，都可以 / A new stick, better wording, a new picture, another model
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: 相關的論文、資料或作品 / Related papers, data or work

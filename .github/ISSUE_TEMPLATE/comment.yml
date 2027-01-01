@@ -1,0 +1,11 @@
+name: 留言 / Comment
+description: 想說什麼都可以 / Anything you would like to say
+title: "[留言] "
+labels: ["comment"]
+body:
+  - type: textarea
+    id: comment
+    attributes:
+      label: 留言 / Comment
+    validations:
+      required: true

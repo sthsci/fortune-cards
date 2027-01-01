@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>適者生籤</title>
+<meta name="claude:search" content="A New Year fortune-stick draw in Traditional Chinese, similar to a shrine omikuji. A visitor picks one of seven tubes (proteins, nucleic acids, Turing patterns, Gray-Scott reaction-diffusion, vertex models, nanomaterials, single-cell maps), gives a name and birthday, shakes out a stick, throws two blocks, and gets a card with a short fortune, a line from the Book of Songs, a do and a don't, and a structure, crystal, cell map or seal-script character drawn by a model with its equations. Every card flips: the back has the whole stanza and why the picture carries it. Cards save as GIF or PNG and can be shared by link. Vermilion and black woodblock look on white.">
+<meta name="description" content="搖一支籤，看看今年。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="share-home" content="https://claude.ai/artifact/JFm2rq6cHoTLqFVu4bZF6x">
+<meta property="og:title" content="適者生籤">
+<meta property="og:description" content="搖一支籤，看看今年。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header><h1>適者生籤</h1><p>選一筒，搖一支。</p><p class="by">玩法來自 <a href="https://x.com/tbsng_ktkm0923/status/2138652422793040089">N283T 的蛋白質籤</a></p></header>
+
+  <section id="v-pick"><div id="tubes"></div></section>
+
+  <section id="v-form" hidden>
+    <form id="slip" novalidate>
+      <h2 tabindex="-1" id="f-title"></h2>
+      <div class="row"><label for="name">名字</label><input id="name" maxlength="12" autocomplete="nickname"></div>
+      <div class="row"><label for="bday">生日</label><input id="bday" type="date" min="1920-01-01"></div>
+      <div id="ask"></div>
+      <p id="err" role="alert"></p>
+      <div class="go"><button class="main">搖籤</button><button type="button" class="link" id="b-back">換一筒</button></div>
+      <p class="fine">生日只留在這一頁。</p>
+    </form>
+  </section>
+
+  <section id="v-draw" hidden>
+    <div id="table" data-s="tube" aria-hidden="true">
+      <div id="tube"><div class="sticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="can"><span id="t-name"></span></div></div>
+      <div id="stick"><span id="st-n"></span></div>
+      <div id="jiao"></div>
+    </div>
+    <div id="say" aria-live="polite"><h2 tabindex="-1" id="dr-title"></h2><p id="dr-sub"></p><button class="main" id="dr-go"></button></div>
+  </section>
+
+  <section id="v-card" hidden>
+    <div class="flip" id="flip"><canvas id="card" width="1080" height="1440" role="img"></canvas><canvas id="back" width="1080" height="1440" role="img" aria-hidden="true"></canvas></div>
+    <div id="side">
+      <h2 tabindex="-1" id="c-title"></h2>
+      <div class="acts">
+        <button class="main" id="b-gif">存動圖</button>
+        <button id="b-flip">看背面</button>
+        <button id="b-png">存圖片</button>
+        <button id="b-copy">複製連結</button>
+        <button id="b-share" hidden>分享</button>
+        <button id="b-replay">再看一次</button>
+        <button id="b-again">再求一支</button>
+      </div>
+      <p id="msg" role="status"></p>
+      <input id="url" readonly hidden aria-label="分享連結">
+      <p class="fine" id="c-pdb"></p>
+    </div>
+  </section>
+</main>
+
+<section id="book" aria-label="籤譜"></section>
+
+<section id="talk">
+  <h2>留言</h2>
+  <p>看到寫錯的地方，或者想說句話，都可以留言。也非常歡迎一起做：補一支籤、改一段話、換一張圖，都好。</p>
+  <div class="go"><a class="btn main" href="https://github.com/sthsci/fortune-cards/issues/new?template=correction.yml" target="_blank" rel="noopener">指出錯誤</a><a class="btn" href="https://github.com/sthsci/fortune-cards/issues/new?template=comment.yml" target="_blank" rel="noopener">留言</a><a class="btn" href="https://github.com/sthsci/fortune-cards/issues/new?template=collaborate.yml" target="_blank" rel="noopener">一起做</a></div>
+  <p class="fine">會打開 GitHub，要先登入，留言是公開的。</p>
+</section>
+
+<footer>
+  <p>玩法來自 N283T（@tbsng_ktkm0923）的<a href="https://x.com/tbsng_ktkm0923/status/2138652422793040089">タンパク質構造占い</a>。</p>
+  <p>結構取自 <a href="https://www.rcsb.org">RCSB PDB</a>，三款 DNA 線框依 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5111087/">DAEDALUS</a>（Veneziano 等，2016）的走線規則生成，詩句據<a href="https://zh.wikisource.org/wiki/詩經">維基文庫</a>，小篆字形據<a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project">維基共享資源</a>。</p>
+  <p>單細胞資料取自 <a href="https://scanpy.readthedocs.io">scanpy</a>、<a href="https://scvelo.readthedocs.io">scVelo</a>、<a href="https://cellxgene.cziscience.com">CELLxGENE</a> 與 <a href="https://www.10xgenomics.com/datasets">10x Genomics</a>。CELLxGENE 的資料採 CC BY 4.0，這裡轉了方向，加了線條。論文列在各籤背面。</p>
+  <p>用 Claude 做的測試作品。</p>
+</footer>
+
+<dialog id="peek"><div class="flip" id="d-flip"><canvas id="d-card" width="1080" height="1440" role="img"></canvas><canvas id="d-back" width="1080" height="1440" role="img" aria-hidden="true"></canvas></div><button id="d-side">看背面</button><button id="d-close" aria-label="關閉">✕</button></dialog>
+
+<script src="astro.js"></script>
+<script src="data.js"></script><script src="seals.js"></script>
+<script src="mol.js"></script>
+<script src="grow.js"></script>
+<script src="nano.js"></script><script src="umap.js"></script><script src="lines.js"></script>
+<script src="deck.js"></script><script src="back.js"></script>
+<script src="card.js"></script>
+<script src="gif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
