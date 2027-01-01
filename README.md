@@ -49,7 +49,7 @@ Then open `http://localhost:8774`.
 - `index.html`, `style.css`, `app.js`: the page, the draw and the share links
 - `deck.js`, `back.js`: the Chinese words on the fronts and backs, and the references
 - `en.js`: the English words on the cards; `words.js`: the page's own text in both languages
-- `card.js`, `gif.js`: drawing a card and saving it as a GIF
+- `card.js`, `gif.js`, `video.js`: drawing a card and saving it as a GIF or an MP4
 - `mol.js`, `grow.js`, `nano.js`, `umap.js`, `lines.js`: the pictures
 - `astro.js`: sun sign and moon phase from the birthday
 - `data.js`, `seals.js`, `mol/`, `cells/`: structures, cell maps and character shapes
@@ -60,7 +60,7 @@ Then open `http://localhost:8774`.
 
 ## Sharing
 
-**分享 / Share** opens the phone's own share menu with the card and its link. Where a browser has no such menu, it offers X, WhatsApp, Telegram, LINE and Weibo, copying the link, or saving the picture. Browsers inside WeChat and similar apps can't save files, so there the card is shown as a picture to press and hold.
+**分享 / Share** makes the card in three shapes: the card itself (3:4), a tall picture for stories (9:16) and a short 9:16 film of it growing (MP4, made in the browser). WhatsApp, Reddit, X, Threads, Facebook, Telegram, LINE and Weibo open with the link filled in; they are plain links, so nothing is loaded from those sites until someone clicks. Instagram takes no links from web pages, so a phone hands it the file through its own share menu, and a computer saves the file and opens Instagram. The name can be left off the picture and the link. Browsers inside WeChat, Instagram and similar apps can't save files, so there the card is shown as a picture to press and hold.
 
 ## Privacy
 

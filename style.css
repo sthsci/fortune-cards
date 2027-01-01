@@ -139,11 +139,14 @@ dialog::backdrop{background:rgba(34,28,25,.72)}
 #share{width:min(92vw,440px);max-height:94vh;overflow:visible}
 .sheet{background:#fff;border:5px solid var(--red);padding:24px 24px 16px;max-height:94vh;overflow:auto;text-align:center}
 .sheet h2{font-size:24px;padding-right:30px;text-align:left}
-#sh-img{display:block;width:auto;height:auto;max-width:100%;max-height:44vh;margin:16px auto 10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.sheet p{font-size:15px;margin-bottom:10px}#sh-msg{min-height:1.7em;margin:6px 0 0}
+#sh-kind{display:flex;margin:14px 0 0}#sh-kind button{flex:1;min-height:44px;padding:4px 6px;font-size:16px;margin-left:-2px}#sh-kind button:first-child{margin-left:0}#sh-kind [aria-pressed=true]{background:var(--ink);color:#fff}
+#sh-who{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer}#sh-who input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+#sh-vid{display:block;height:var(--pv,36vh);aspect-ratio:9/16;margin:14px auto 6px;background:var(--red)}
+#sh-img{display:block;width:auto;height:var(--pv,36vh);max-width:100%;object-fit:contain;margin:14px auto 6px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.sheet p{font-size:15px;margin-bottom:10px}#sh-msg{min-height:1.7em;margin:0}
 .sheet .main{width:100%;margin-bottom:10px;font-size:19px}
-#sh-to{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#sh-to .btn{flex:1 1 30%;padding:6px 8px;font-size:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two.one{grid-template-columns:1fr}.two button{padding:8px 6px}
+#sh-to{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#sh-to .btn{flex:1 1 30%;padding:6px 2px;font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two.one{grid-template-columns:1fr}.sheet .two button{padding:8px 6px;margin:0;font-size:17px}
 #sh-x{position:absolute;right:0;top:0;min-height:44px;width:44px;padding:0;border:0;background:var(--ink);color:#fff}
 
 @media(max-width:1000px){
@@ -158,6 +161,7 @@ dialog::backdrop{background:rgba(34,28,25,.72)}
   .busy h1{font-size:34px}.busy header p{display:none}.busy header{margin-bottom:16px}
 }
 @media(max-width:640px){
+  #share{--pv:clamp(170px,calc(100svh - 552px),330px)}.sheet{padding:20px 20px 14px}
   html[lang=en] header p:not(.by){font-size:18px;line-height:1.25}header .by{font-size:13px}
   .home #table{max-width:none;height:clamp(250px,calc(100svh - 410px),460px)}.home #v-draw{gap:28px}.home #tube{height:100%}
   #slip{padding:30px 24px 22px}

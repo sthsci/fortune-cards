@@ -24,7 +24,7 @@ for (const s of c.S) for (const d of s.deck) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<script>location.replace('../' + location.search + location.hash)</script>
+<script>location.replace('../' + location.search + (location.hash || '#${id}'))</script>
 <p><a href="../">適者生籤</a></p>
 </html>
 `); n++;

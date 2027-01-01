@@ -15,8 +15,8 @@
 <meta property="og:url" content="https://sthsci.github.io/fortune-cards/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=37c12af4">
-<link rel="stylesheet" href="style.css?v=9400e6ca">
-<script>if (location.hash.startsWith('#card-')) document.documentElement.className = 'coming'</script>
+<link rel="stylesheet" href="style.css?v=f0fc35d3">
+<script>if (/^#(card-|[a-z]\d)/.test(location.hash)) document.documentElement.className = 'coming'</script>
 </head>
 <body class="home">
 <main id="stage">
@@ -93,12 +93,13 @@
 
 <dialog id="share" aria-labelledby="sh-t"><div class="sheet">
   <h2 id="sh-t"></h2>
-  <img id="sh-img" alt="">
-  <p id="sh-p"></p>
+  <div id="sh-kind"></div>
+  <img id="sh-img" alt="" hidden><video id="sh-vid" muted loop playsinline hidden></video>
+  <p id="sh-msg" role="status"></p>
+  <label id="sh-who"><input type="checkbox" id="sh-name" checked><span></span></label>
   <button class="main" id="sh-go" hidden><span class="zh">打開手機的分享選單</span><span class="en">Open the share menu</span></button>
   <div id="sh-to"></div>
   <div class="two"><button id="sh-copy"><span class="zh">複製連結</span><span class="en">Copy link</span></button><button id="sh-save"><span class="zh">存下來</span><span class="en">Save it</span></button></div>
-  <p id="sh-msg" role="status"></p>
 </div><button id="sh-x" aria-label="關閉 Close">✕</button></dialog>
 
 <dialog id="peek"><div class="flip" id="d-flip"><canvas id="d-card" width="1080" height="1440" role="img"></canvas><canvas id="d-back" width="1080" height="1440" role="img" aria-hidden="true"></canvas></div><button id="d-side"></button><button id="d-close" aria-label="關閉 Close">✕</button></dialog>
@@ -108,9 +109,9 @@
 <script src="mol.js?v=ae8725de"></script>
 <script src="grow.js?v=e2384c16"></script>
 <script src="nano.js?v=5f0f06c5"></script><script src="umap.js?v=878da98e"></script><script src="lines.js?v=30b26a3f"></script>
-<script src="deck.js?v=966cd908"></script><script src="back.js?v=38832857"></script><script src="en.js?v=2c50621f"></script><script src="words.js?v=35949e9e"></script>
+<script src="deck.js?v=966cd908"></script><script src="back.js?v=38832857"></script><script src="en.js?v=2c50621f"></script><script src="words.js?v=d2cb3a93"></script>
 <script src="card.js?v=07bfa78e"></script>
-<script src="gif.js?v=a993a41b"></script>
-<script src="app.js?v=833be860"></script>
+<script src="gif.js?v=a993a41b"></script><script src="video.js?v=fae75922"></script>
+<script src="app.js?v=62857f06"></script>
 </body>
 </html>
