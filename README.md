@@ -56,6 +56,7 @@ Then open `http://localhost:8774`.
 - `cards/`, `cards/en/`: thumbnails
 - `fonts/`: the typefaces, cut down to the characters used here
 - `s/`: one small page per stick, so that a shared link shows a title and a picture in chat apps. Written by `node scripts/pages.mjs`
+- `scripts/stamp.mjs`: run it after changing any script or stylesheet, so browsers load the new version at once
 
 ## Sharing
 
