@@ -97,8 +97,5 @@ const SETS = [
 for (const s of SETS) s.deck = s.deck.map(([t, z, a, b, src, yi, ji, what, pdb, tags], i) => ({ t, z, a, b, src, yi, ji, what: what.split('|')[0], en: what.split('|')[1] || '', pdb, tags, i, set: s.id, n: s.deck.length }));
 const INK = { paper: '#fbf6ec', main: '#cf2c18', faint: '#efc7b6', ink: '#221c19' };
 const CJKNUM = n => { const d = '〇一二三四五六七八九'; return n < 10 ? d[n] : n === 10 ? '十' : n < 20 ? '十' + d[n - 10] : d[n / 10 | 0] + '十' + (n % 10 ? d[n % 10] : ''); };
-const ASK = [
-  ['最近缺什麼？', [['睡眠', '靜'], ['靈感', '學'], ['力氣', '動'], ['人陪', '人'], ['一頓好飯', '食']]],
-  ['週末想怎麼過？', [['躺著', '靜'], ['出門', '動'], ['見朋友', '人'], ['補進度', '學'], ['吃', '食']]],
-  ['今年想多一點？', [['耐心', '靜'], ['膽子', '動'], ['好奇', '學'], ['熱鬧', '人'], ['口福', '食']]],
-];
+// what each answer leans towards; the questions themselves are in words.js
+const ASK = ['靜學動人食', '靜動人學食', '靜動學人食'];

@@ -1,5 +1,5 @@
-name: 指出錯誤 / Correction
-description: 詩句、解釋、科學內容或圖片有錯 / Something in a verse, an explanation, the science or a picture is wrong
+name: 有地方寫錯了 / Something’s wrong
+description: 謝謝你告訴我們 / Thank you for telling us
 title: "[指正] "
 labels: ["correction"]
 body:
@@ -11,15 +11,15 @@ body:
   - type: textarea
     id: wrong
     attributes:
-      label: 哪裡不對 / What is wrong
+      label: 哪裡寫錯了 / What is wrong
     validations:
       required: true
   - type: textarea
     id: better
     attributes:
-      label: 應該怎麼改 / What it should say
+      label: 怎麼改比較好 / What it should say
   - type: textarea
     id: source
     attributes:
       label: 出處 / Source
-      description: 論文、網址或書名，有的話再填 / A paper, link or book, if you have one
+      description: 有論文或網址就貼上來，沒有也沒關係 / A paper or link if you have one, no worries if not

@@ -1,6 +1,8 @@
-# 適者生籤
+# 適者生籤 · Survival of the Luckiest
 
-A Traditional Chinese fortune-stick page. Pick a tube, answer a few questions, shake out a stick and get a card whose picture comes from a real structure, model or dataset. Each card carries a couplet from the 詩經 (Classic of Poetry), grows on screen, turns over to show the full verse, and can be saved as a GIF or PNG or shared as a link.
+**Play it: https://sthsci.github.io/fortune-cards/**
+
+A fortune-stick page in Traditional Chinese and English. Answer a few questions, shake out a stick and get a card whose picture comes from a real structure, model or dataset. Each card carries a couplet from the 詩經 (Classic of Poetry), grows on screen, turns over to show the full verse, and can be saved as a GIF or PNG or shared with one button.
 
 > **Acknowledgement.** The idea comes from **N283T** ([@tbsng_ktkm0923](https://x.com/tbsng_ktkm0923)) and their [タンパク質構造占い](https://x.com/tbsng_ktkm0923/status/2138652422793040089), a protein-structure omikuji. This version was built with Claude as a test. It is not affiliated with or endorsed by them.
 
@@ -14,9 +16,11 @@ A Traditional Chinese fortune-stick page. Pick a tube, answer a few questions, s
 
 Chinese or English, either is fine. You need a GitHub account.
 
-## The seven tubes
+## The seven series
 
-| Tube | Sticks | Where the picture comes from |
+You don't choose. The page picks a series, each equally likely, then a stick from it, with your answers making some sticks more likely.
+
+| Series | Sticks | Where the picture comes from |
 |---|---|---|
 | Protein | 18 | Structures from the PDB |
 | Nucleic acid | 12 | DNA and RNA origami from the PDB; three DNA wireframes generated with the DAEDALUS routing rule, not taken from PDB entries |
@@ -41,20 +45,28 @@ Then open `http://localhost:8774`.
 ## Files
 
 - `index.html`, `style.css`, `app.js`: the page, the draw and the share links
-- `deck.js`, `back.js`: the words on the fronts and backs, and the references
+- `deck.js`, `back.js`: the Chinese words on the fronts and backs, and the references
+- `en.js`: the English words on the cards; `words.js`: the page's own text in both languages
 - `card.js`, `gif.js`: drawing a card and saving it as a GIF
 - `mol.js`, `grow.js`, `nano.js`, `umap.js`, `lines.js`: the pictures
 - `astro.js`: sun sign and moon phase from the birthday
 - `data.js`, `seals.js`, `mol/`, `cells/`: structures, cell maps and character shapes
-- `cards/`: thumbnails
+- `cards/`, `cards/en/`: thumbnails
+- `fonts/`: the typefaces, cut down to the characters used here
+- `s/`: one small page per stick, so that a shared link shows a title and a picture in chat apps. Written by `node scripts/pages.mjs`
+
+## Sharing
+
+**分享 / Share** opens the phone's own share menu with the card and its link. Where a browser has no such menu, it offers X, WhatsApp, Telegram, LINE and Weibo, copying the link, or saving the picture. Browsers inside WeChat and similar apps can't save files, so there the card is shown as a picture to press and hold.
 
 ## Privacy
 
-Everything runs in the browser. A share link carries the name on the card, never the birthday, birth time or birthplace.
+Everything runs in the browser. If a name has a character missing from the fonts here, the page fetches the full typeface from Google Fonts. A share link carries the name on the card, never the birthday, birth time or birthplace.
 
 ## Sources
 
 - Structures: [RCSB PDB](https://www.rcsb.org). DNA wireframes: [DAEDALUS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111087/) (Veneziano et al., 2016).
 - Single-cell data: [scanpy](https://scanpy.readthedocs.io), [scVelo](https://scvelo.readthedocs.io), [CELLxGENE](https://cellxgene.cziscience.com) (CC BY 4.0; rotated here, with lines added) and [10x Genomics](https://www.10xgenomics.com/datasets).
 - Verses: [Chinese Wikisource](https://zh.wikisource.org/wiki/詩經). Seal-script shapes: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project).
+- Typefaces: [Noto Serif TC](https://github.com/notofonts/noto-cjk), [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC) and [STIX Two](https://github.com/stipub/stixfonts), under the SIL Open Font License (texts in `fonts/`).
 - 奶龍 on the single-cell card 龍光 is an existing cartoon character that belongs to its owners; the drawing here is a fan drawing.
