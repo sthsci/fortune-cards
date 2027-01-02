@@ -29,7 +29,8 @@ header .by{font:600 15px/1 var(--song);letter-spacing:.06em;margin-right:16px}
 #lang{position:absolute;top:14px;right:32px;display:flex;z-index:2}
 #lang button{min-height:44px;padding:4px 12px;border:0;background:none;font-size:16px;color:#6b605a}
 #lang button[aria-pressed=true]{color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
-html:not([lang|=zh]) header p{letter-spacing:.02em}html:not([lang|=zh]) header p:not(.by){font:600 23px/1 var(--song)}
+html:not([lang|=zh]) header p{letter-spacing:.02em;text-orientation:sideways}html:not([lang|=zh]) header p:not(.by){font:600 23px/1 var(--song)}
+@media(min-width:1001px){html:not([lang|=zh]) header p{max-height:calc(100vh - 110px)}html[lang=fr] header p:not(.by){max-height:24em;line-height:1.35;text-wrap:balance}}
 html:not([lang|=zh]) .row{grid-template-columns:96px 1fr}
 html:not([lang|=zh]) #side button{font-size:16px}html:not([lang|=zh]) #side button.main{font-size:20px}
 
