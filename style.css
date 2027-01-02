@@ -1,8 +1,8 @@
 :root{--red:#cf2c18;--deep:#a81f10;--ink:#221c19;--paper:#fbf6ec;--pale:#efc7b6;--song:"FC Song","Noto Serif TC","Songti TC","PMingLiU",serif;--kai:"FC Kai","LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html[lang=en]{--song:"FC Latin","FC Song","Noto Serif TC","Songti TC","PMingLiU",serif;--kai:"FC Latin","FC Kai","LXGW WenKai TC","Kaiti TC",serif}
-html[lang=en] .zh,html:not([lang=en]) .en{display:none!important}
+html:not([lang|=zh]){--song:"FC Latin","FC Song","Noto Serif TC","Songti TC","PMingLiU",serif;--kai:"FC Latin","FC Kai","LXGW WenKai TC","Kaiti TC",serif}
+html:not([lang|=zh]) .zh,html:not([lang=en]) .en,html:not([lang=fr]) .fr{display:none!important}
 body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:600 17px/1.7 var(--song);overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:900;line-height:1.15}
@@ -21,7 +21,7 @@ h2:focus{outline:0}
 
 /* first screen: read from the right, like a book */
 #stage{position:relative;max-width:1320px;margin:auto;padding:44px 32px 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:center;min-height:min(100vh,860px)}
-header{grid-column:2;grid-row:1;writing-mode:vertical-rl;align-self:center}
+header{grid-column:2;grid-row:1;writing-mode:vertical-rl;align-self:center;margin-top:26px}
 h1{font-size:clamp(96px,11.5vw,148px);line-height:1;letter-spacing:.02em}
 header p{font:400 25px/1 var(--kai);letter-spacing:.16em;padding-top:10px;margin-right:22px}
 header .by{font:600 15px/1 var(--song);letter-spacing:.06em;margin-right:16px}
@@ -29,9 +29,9 @@ header .by{font:600 15px/1 var(--song);letter-spacing:.06em;margin-right:16px}
 #lang{position:absolute;top:14px;right:32px;display:flex;z-index:2}
 #lang button{min-height:44px;padding:4px 12px;border:0;background:none;font-size:16px;color:#6b605a}
 #lang button[aria-pressed=true]{color:var(--ink);font-weight:900;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
-html[lang=en] header p{letter-spacing:.02em}html[lang=en] header p:not(.by){font:600 23px/1 var(--song)}
-html[lang=en] .row{grid-template-columns:96px 1fr}
-html[lang=en] #side button{font-size:16px}html[lang=en] #side button.main{font-size:20px}
+html:not([lang|=zh]) header p{letter-spacing:.02em}html:not([lang|=zh]) header p:not(.by){font:600 23px/1 var(--song)}
+html:not([lang|=zh]) .row{grid-template-columns:96px 1fr}
+html:not([lang|=zh]) #side button{font-size:16px}html:not([lang|=zh]) #side button.main{font-size:20px}
 
 /* the slip */
 #slip{max-width:620px;margin:auto;background:var(--paper);padding:40px 44px 32px;border:5px solid var(--red);outline:1px solid var(--red);outline-offset:-15px}
@@ -92,13 +92,14 @@ legend{padding:0;font-weight:900;margin-bottom:6px}
 .home #jiao{opacity:1;width:19%;right:1%;bottom:2px}
 .home #say h2,.home #say p{display:none}
 .home #say .main{min-width:280px;min-height:68px;font-size:28px;letter-spacing:.08em}
-html[lang=en] .home #say .main{letter-spacing:0}
+html:not([lang|=zh]) .home #say .main{letter-spacing:0}
 .home #tube{animation:idle 5s ease-in-out infinite}
 .home #table:hover .sticks,.home #table:has(+#say button:hover) .sticks{animation:st .16s linear infinite alternate}
 @keyframes idle{0%,72%,100%{transform:none}78%{transform:rotate(-2.4deg)}84%{transform:rotate(2.2deg)}90%{transform:rotate(-1.4deg)}95%{transform:rotate(.7deg)}}
 
 /* the card */
 #v-card{display:grid;grid-template-columns:minmax(0,560px) minmax(240px,1fr);gap:48px;align-items:center}
+html:not([lang|=zh]) #v-card{grid-template-columns:minmax(0,560px) minmax(292px,1fr);gap:clamp(26px,3.6vw,48px)}
 /* two sides, back to back */
 .flip{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1);cursor:pointer}
 .flip.over{transform:perspective(2200px) rotateY(180deg)}
@@ -112,6 +113,7 @@ canvas.turn{cursor:grab}canvas.turn:active{cursor:grabbing}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 10px;max-width:400px}
 .acts .main{grid-column:1/-1;font-size:20px}
 #msg{min-height:1.7em;font-size:16px}
+#c-why{max-width:34em;margin:2px 0 12px;line-height:1.55}#c-why p+p{margin-top:8px}#c-why p:first-child{color:var(--red);font-weight:900}
 #url{width:100%;max-width:400px;padding:8px;border:1px solid var(--ink)}
 .seen header p{visibility:hidden}
 
@@ -124,6 +126,7 @@ canvas.turn{cursor:grab}canvas.turn:active{cursor:grabbing}
 .grid button{padding:0;border:0;background:none;min-height:0}
 .grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;transition:transform .2s}
 .grid button:hover img{transform:translateY(-6px)}
+html[lang|=zh] #about{display:none}#about{max-width:1320px;margin:auto;padding:48px 32px 0}#about h2{font-size:34px;margin-bottom:12px}#about p{max-width:42em}#about p+p{margin-top:12px}.busy #about{display:none}
 #talk{max-width:1320px;margin:auto;padding:48px 32px 40px;border-bottom:1px solid var(--red)}
 #talk h2{font-size:34px;margin-bottom:12px}#talk p{max-width:36em}
 #talk .go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
@@ -152,7 +155,7 @@ dialog::backdrop{background:rgba(34,28,25,.72)}
 @media(max-width:1000px){
   #lang{position:static;justify-content:flex-end;margin:-14px -12px 2px 0}
   #stage{display:block;padding:26px 18px 40px;min-height:0}
-  header{writing-mode:horizontal-tb;display:block;margin-bottom:22px}
+  header{writing-mode:horizontal-tb;display:block;margin:0 0 22px}
   h1{font-size:min(21vw,110px);letter-spacing:0}
   header p{padding:10px 0 0;margin:0;font-size:22px}header .by{margin:0;font-size:14px}
   .home #table{height:clamp(250px,calc(100svh - 430px),560px)}
@@ -162,11 +165,11 @@ dialog::backdrop{background:rgba(34,28,25,.72)}
 }
 @media(max-width:640px){
   #share{--pv:clamp(170px,calc(100svh - 552px),330px)}.sheet{padding:20px 20px 14px}
-  html[lang=en] header p:not(.by){font-size:18px;line-height:1.25}header .by{font-size:13px}
+  html:not([lang|=zh]) header p:not(.by){font-size:18px;line-height:1.25}header .by{font-size:13px}
   .home #table{max-width:none;height:clamp(250px,calc(100svh - 410px),460px)}.home #v-draw{gap:28px}.home #tube{height:100%}
   #slip{padding:30px 24px 22px}
   #slip h2{font-size:30px;margin-bottom:12px}
-  #v-draw,#v-card{grid-template-columns:minmax(0,1fr);gap:22px}
+  #v-draw,#v-card,html:not([lang|=zh]) #v-card{grid-template-columns:minmax(0,1fr);gap:22px}
   #table{--h:clamp(240px,calc(100svh - 410px),330px);height:calc(var(--h) + 20px);max-width:350px;margin:auto;width:100%}
   #tube{left:0}
   #stick{width:54px;top:20px;left:49%}#stick span{font-size:28px}#say p{font-size:21px;margin:8px 0 18px}
@@ -174,8 +177,10 @@ dialog::backdrop{background:rgba(34,28,25,.72)}
   .acts{max-width:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   #book h3{font-size:27px;margin-bottom:14px}
+  #about{padding:34px 18px 0}#about h2{font-size:27px}
   #talk{padding:34px 18px 30px}#talk h2{font-size:27px}#talk .btn{flex:1 1 40%}#talk .btn.main{flex-basis:100%}
   footer{padding:26px 18px 40px}
 }
+@media(max-width:350px){#sh-to .btn{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn,button{text-align:center}

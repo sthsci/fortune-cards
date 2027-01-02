@@ -38,7 +38,7 @@ function turnable(cv, get) {
 function flipper(box, front, back, get, tell) {
   let on = false, drawn = null, said = ''; const side = f => { on = f; box.classList.toggle('over', f); front.setAttribute('aria-hidden', f); back.setAttribute('aria-hidden', !f); tell?.(f); };
   const flip = async () => { const q = get(); if (!q) return; if (!on) await draw(q); side(!on); };
-  const draw = async q => { if (drawn === q && said === LANG) return; await Card.fonts(q); Card.back(q, back, Math.min(1, Math.max(.5, front.clientWidth * Math.min(2, devicePixelRatio || 1) / CW))); drawn = q; said = LANG; const d = deck(q), e = english(d), b = BACK[d.set + (d.i + 1)]; back.setAttribute('aria-label', e ? `${b[0]} ${e[1]} ${e[4]}` : `${d.src}。${b.join('')}`); };
+  const draw = async q => { if (drawn === q && said === LANG) return; await Card.fonts(q); Card.back(q, back, Math.min(1, Math.max(.5, front.clientWidth * Math.min(2, devicePixelRatio || 1) / CW))); drawn = q; said = LANG; const d = deck(q), e = latin(d), b = BACK[d.set + (d.i + 1)]; back.setAttribute('aria-label', e ? `${b[0]} ${e[1]} ${e[4]}` : `${d.src}。${b.join('')}`); };
   box.addEventListener('click', flip); return { flip, reset() { side(false); }, say() { tell?.(on); if (on) draw(get()); }, get on() { return on; } };
 }
 
@@ -62,7 +62,7 @@ $('b-back').onclick = () => home();
 const HALF = up => `<svg viewBox="0 0 100 60"><path class="${up ? 'round' : 'flat'}" d="M4 16C10 62 90 62 96 16C80 34 20 34 4 16Z"/>${up ? '' : '<path class="in" d="M15 28C30 50 70 50 85 28"/>'}</svg>`;
 let act = null, busy = false, step = '';
 function stage(key, fn, s) { step = key; act = fn; $('table').dataset.s = s; stageSay(); }
-function stageSay() { if (!step) return; const [title, sub, go] = W()[step]; if (title != null) $('dr-title').textContent = title; else $('dr-title').innerHTML = `<small>${SETS[set].name}</small>${nth(stick)}`; $('dr-sub').textContent = sub; $('dr-go').textContent = go; $('st-n').textContent = nth(stick); }
+function stageSay() { if (!step) return; const [title, sub, go] = W()[step]; if (title != null) $('dr-title').textContent = title; else $('dr-title').innerHTML = `<small>${series(SETS[set])}</small>${nth(stick)}`; $('dr-sub').textContent = sub; $('dr-go').textContent = go; $('st-n').textContent = nth(stick); }
 function home(focus = true) { $('jiao').innerHTML = HALF(1) + HALF(0); stage('home', () => show('v-form'), 'home'); show('v-draw', focus); if (focus) $('dr-go').focus({ preventScroll: true }); }
 function toTube() { $('jiao').innerHTML = ''; stage('tube', shake, 'tube'); show('v-draw'); }
 async function shake() { // the page picks the series, every one equally likely; the answers then lean towards some of its sticks
@@ -79,8 +79,8 @@ $('table').onclick = () => $('dr-go').click(); // the tube itself can be tapped 
 /* ---------- the card ---------- */
 // one line under the buttons: what was drawn and where it comes from
 function about(d) {
-  const w = W(), e = english(d), turn = ROUND[d.set] ? w.turn : '', file = /^\d/.test(d.pdb) ? `${e ? ', ' : '，'}PDB <a href="https://www.rcsb.org/structure/${d.pdb}">${d.pdb}</a>` : '';
-  return `${low2(e ? (d.set === 'u' ? e[5] + ' · ' : '') + (d.en || (e[5] ? `「${d.what}」 ${e[5]}` : d.what)) : d.what + (d.en && ' ' + d.en))}${file}${w.stop}${Card.refs(d).map(([l, u]) => `<a href="${u.startsWith('http') ? u : 'https://doi.org/' + u}">${l}</a>`).join(w.and)}${w.stop}${turn}<a href="${wrong(d)}" target="_blank" rel="noopener">${w.wrong}</a>`;
+  const w = W(), e = latin(d), turn = ROUND[d.set] ? w.turn : '', file = /^\d/.test(d.pdb) ? `${e ? ', ' : '，'}PDB <a href="https://www.rcsb.org/structure/${d.pdb}">${d.pdb}</a>` : '';
+  return `${low2(e ? (d.set === 'u' ? e[5] + ' · ' : '') + (d.set in w.how ? `「${d.what}」 ${e[5]}` : called(d)) : d.what + (d.en && ' ' + d.en))}${file}${w.stop}${Card.refs(d).map(([l, u]) => `<a href="${u.startsWith('http') ? u : 'https://doi.org/' + u}">${l}</a>`).join(w.and)}${w.stop}${turn}<a href="${wrong(d)}" target="_blank" rel="noopener">${w.wrong}</a>`;
 }
 // opens a correction form with the stick filled in; the visitor's name and birthday are never passed on
 const wrong = d => 'https://github.com/sthsci/fortune-cards/issues/new?template=correction.yml&stick=' + encodeURIComponent(`${SETS.find(s => s.id === d.set).name} ${WORDS.zh.nth(d.i)}・${d.t}`);
@@ -89,13 +89,13 @@ function open(c, isShared) {
   k = c; shared = isShared; if (live) live.dead = true; show('v-card', !isShared); const d = deck(k); cardSay(); face.reset(); $('url').hidden = true;
   const cv = $('card'); cv.classList.toggle('turn', !!ROUND[d.set]); try { history.replaceState(null, '', '#' + encode(k)); } catch { location.hash = encode(k); } replay();
 }
-function cardSay() { if (!k) return; const d = deck(k), e = english(d); $('c-title').textContent = k.name ? W().who(k.name, d.t) : d.t; $('c-pdb').innerHTML = about(d); $('b-again').textContent = shared ? W().mine : W().again; $('b-book').hidden = shared; $('msg').textContent = ''; $('card').setAttribute('aria-label', W().alt(d, e)); }
+function cardSay() { if (!k) return; const d = deck(k), e = latin(d); const t = e ? e[0] : d.t; $('c-title').textContent = k.name ? W().who(k.name, t) : t; $('c-why').hidden = !e; if (e) { $('c-why').firstElementChild.textContent = e[1]; $('c-why').lastElementChild.textContent = e[4] || W().zi(d.what, e[5], W().how[d.set]); } $('c-pdb').innerHTML = about(d); $('b-again').textContent = shared ? W().mine : W().again; $('b-book').hidden = shared; $('msg').textContent = ''; $('card').setAttribute('aria-label', W().alt(d, e)); }
 async function replay() { const mine = k, cv = $('card'); if (live) live.dead = true; try { const c = await Card.make(k, cv, Math.min(1, Math.max(.5, cv.clientWidth * Math.min(2, devicePixelRatio || 1) / CW))); if (k !== mine) return; live = c; play(c, () => { c.ready = true; }); } catch { say(W().noPic); } }
 turnable($('card'), () => live); const face = flipper($('flip'), $('card'), $('back'), () => k, f => { $('b-flip').textContent = f ? W().front : W().back; $('b-png').textContent = f ? W().pngBack : W().png; $('b-replay').disabled = f; $('b-gif').disabled = f || (hosted && !saver); }); $('b-flip').onclick = face.flip; $('b-replay').onclick = replay;
 
 /* ---------- save and share ---------- */
 // on its own site every stick has a small page (s/…) that gives chat apps a title and a picture, then opens the card
-const link = (q = k) => `${hosted || !/^https?:$/.test(location.protocol) ? HOME : location.origin + location.pathname.replace(/[^/]*$/, '')}s/${deck(q).set}${q.i + 1}.html#${encode(q)}`, say = t => { $('msg').textContent = t; };
+const link = (q = k) => `${hosted || !/^https?:$/.test(location.protocol) ? HOME : location.origin + location.pathname.replace(/[^/]*$/, '')}s/${LANG === 'zh' ? '' : LANG + '/'}${deck(q).set}${q.i + 1}.html#${encode(q)}`, say = t => { $('msg').textContent = t; };
 const asPng = cv => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(Error('no image')), 'image/png'));
 async function png(rear = face.on) { if (!rear) return asPng(await front(k)); const cv = document.createElement('canvas'); await Card.fonts(k); Card.back(k, cv, 1); return asPng(cv); }
 async function front(q) { // the finished card at full size. The drawing already on screen is reused when it can be
@@ -126,14 +126,14 @@ const TO = [ // plain links, nothing loaded from any of them. Instagram takes no
   ['Instagram', () => 'https://www.instagram.com/'], ['WhatsApp', (t, u) => `https://wa.me/?text=${t}%0A${u}`], ['Reddit', (t, u, r) => `https://www.reddit.com/submit?url=${u}&title=${r}`],
   ['X', (t, u) => `https://x.com/intent/post?text=${t}&url=${u}`], ['Threads', (t, u) => `https://www.threads.com/intent/post?text=${t}&url=${u}`], ['Facebook', (t, u) => `https://www.facebook.com/sharer/sharer.php?u=${u}`],
   ['Telegram', (t, u) => `https://t.me/share/url?url=${u}&text=${t}`], ['LINE', (t, u) => `https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`], ['', (t, u) => `https://service.weibo.com/share/share.php?url=${u}&title=${t}`]];
-const EXT = { 'image/png': 'png', 'image/gif': 'gif', 'video/mp4': 'mp4' }, TW = 1080, TH = 1920, WIDE = 960, FPS = 30, about2 = f => f(deck(k), EN[deck(k).set + (k.i + 1)]), line = () => about2(W().share), asFile = b => new File([b], fname(EXT[b.type], who()), { type: b.type });
+const EXT = { 'image/png': 'png', 'image/gif': 'gif', 'video/mp4': 'mp4' }, TW = 1080, TH = 1920, WIDE = 960, FPS = 30, about2 = f => f(deck(k), latin(deck(k))), line = () => about2(W().share), asFile = b => new File([b], fname(EXT[b.type], who()), { type: b.type });
 let kind = 'card', bare = false, held = null, turn = 0, url = null, film = null; const kept = new Map(), who = () => bare ? { ...k, name: '' } : k;
 if (!hosted && !INAPP) Film.find(TW, TH, FPS, 6e6).then(c => { film = c; });
 const menu = b => { try { return !hosted && !INAPP && !!navigator.canShare?.({ files: [asFile(b)] }); } catch { return false; } };
 // 9:16 for stories and short films: the card, then where it came from. The top and bottom stay empty, since apps put their own buttons there
 function tall(g, card) {
   const w = WIDE, h = w * CH / CW, x = (TW - w) / 2, y = 240; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = INK.main; g.fillRect(0, 0, TW, TH); g.drawImage(card, x, y, w, h); g.fillStyle = INK.paper; g.textBaseline = 'middle'; g.textAlign = 'left';
-  const a = WORDS.zh.title, b = 'Survival of the Luckiest', A = `900 52px ${SONG}`, B = `600 36px ${LATIN}`; g.font = A; const wa = g.measureText(a).width; g.fillText(a, x, y + h + 62); g.font = B; g.fillText(b, x + wa + 24, y + h + 65); g.font = `600 32px ${LATIN}`; g.fillText(HOME.replace(/^https?:\/\/|\/$/g, ''), x, y + h + 122);
+  const a = WORDS.zh.title, b = LANG === 'fr' ? 'La survie du plus chanceux' : 'Survival of the Luckiest', A = `900 52px ${SONG}`, B = `600 36px ${LATIN}`; g.font = A; const wa = g.measureText(a).width; g.fillText(a, x, y + h + 62); g.font = B; g.fillText(b, x + wa + 24, y + h + 65); g.font = `600 32px ${LATIN}`; g.fillText(HOME.replace(/^https?:\/\/|\/$/g, ''), x, y + h + 122);
 }
 const story = async q => { const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH; const c = await front(q); tall(cv.getContext('2d'), c); return asPng(cv); };
 async function movie(q, tick, on) { // finished card, then the growing, then the finished card again: apps take the first frame as the cover, and the loop closes
@@ -180,17 +180,17 @@ $('b-again').onclick = () => { if (live) live.dead = true; face.reset(); k = nul
 addEventListener('hashchange', () => { if (location.hash === '#all') return leaf(); const c = decode(location.hash); if (c && (!k || encode(c) !== encode(k))) open(c, true); });
 
 /* ---------- every stick: kept shut until someone has drawn their own. …/#all opens it straight away, for checking ---------- */
-const thumb = (s, i) => `cards/${LANG === 'en' ? 'en/' : ''}${s.id}${i + 1}.webp`;
+const thumb = (s, i) => `cards/${LANG === 'zh' ? '' : LANG + '/'}${s.id}${i + 1}.webp`;
 function leaf(now) { const b = $('book'); if (!b.firstChild) b.innerHTML = SHOW.map(a => [SETS[a], a]).map(([s, a]) => `<div id="s-${s.id}"><h3>${s.name}</h3><div class="grid">${s.deck.map((d, i) => `<button type="button" data-k="${a}.${i}"><img src="${thumb(s, i)}" width="360" height="480" loading="lazy" alt=""></button>`).join('')}</div></div>`).join(''); labels(); b.hidden = false; b.scrollIntoView({ behavior: still || now === true ? 'instant' : 'smooth' }); }
 $('b-book').onclick = leaf;
-function labels() { $('book').querySelectorAll('button').forEach(b => { const [s, i] = b.dataset.k.split('.').map(Number), im = b.firstChild, d = SETS[s].deck[i], e = english(d), src = thumb(SETS[s], i); im.alt = e ? `${d.t}, ${e[0]}` : d.t; if (im.getAttribute('src') !== src) im.src = src; }); }
+function labels() { $('book').querySelectorAll('button').forEach(b => { const [s, i] = b.dataset.k.split('.').map(Number), im = b.firstChild, d = SETS[s].deck[i], e = latin(d), src = thumb(SETS[s], i); im.alt = e ? `${d.t}, ${e[0]}` : d.t; if (im.getAttribute('src') !== src) im.src = src; }); }
 let peek = null, looking = null; const shut = () => { if (peek) peek.dead = true; peek = null; };
 $('book').onclick = async e => { const b = e.target.closest('button'); if (!b) return; const [s, i] = b.dataset.k.split('.').map(Number), cv = $('d-card'), q = { set: s, i, seed: 2027 + i, name: '' }; shut(); looking = q; face2.reset(); cv.width = cv.width; cv.setAttribute('aria-label', SETS[s].deck[i].t); cv.classList.toggle('turn', !!ROUND[SETS[s].id]); $('peek').showModal(); const c = await Card.make(q, cv, .8); if (!$('peek').open || looking !== q) return; shut(); peek = c; play(c); };
 turnable($('d-card'), () => peek); const face2 = flipper($('d-flip'), $('d-card'), $('d-back'), () => looking, f => { $('d-side').textContent = f ? W().front : W().back; }); $('d-side').onclick = face2.flip; $('d-close').onclick = () => $('peek').close(); $('peek').onclick = e => { if (e.target === $('peek')) $('peek').close(); }; $('peek').addEventListener('close', shut);
 
-/* ---------- two languages ---------- */
+/* ---------- three languages ---------- */
 function speak() {
-  const w = W(); document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-Hant'; document.title = w.title; document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
+  const w = W(); document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG; document.title = w.title; document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
   $('ask').querySelectorAll('fieldset').forEach((f, i) => { f.querySelector('legend').textContent = w.ask[i][0]; f.querySelectorAll('span').forEach((s, j) => { s.textContent = w.ask[i][1][j]; }); });
   labels();
   $('err').textContent = ''; stageSay(); cardSay(); face.say(); face2.say(); if (live && !live.dead) live.paint();

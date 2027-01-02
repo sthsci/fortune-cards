@@ -2,7 +2,7 @@
 
 **Play it: https://sthsci.github.io/fortune-cards/**
 
-A fortune-stick page in Traditional Chinese and English. Answer a few questions, shake out a stick and get a card whose picture comes from a real structure, model or dataset. Each card carries a couplet from the 詩經 (Classic of Poetry), grows on screen, turns over to show the full verse, and can be saved as a GIF or PNG or shared with one button.
+A fortune-stick page in Traditional Chinese, English and French. Answer a few questions, shake out a stick and get a card whose picture comes from a real structure, model or dataset. Each card carries a couplet from the 詩經 (Classic of Poetry), grows on screen, turns over to show the full verse, and can be saved as a GIF or PNG or shared with one button.
 
 > **Acknowledgement.** The idea comes from **N283T** ([@tbsng_ktkm0923](https://x.com/tbsng_ktkm0923)) and their [タンパク質構造占い](https://x.com/tbsng_ktkm0923/status/2138652422793040089), a protein-structure omikuji. This version was built with Claude as a test. It is not affiliated with or endorsed by them.
 
@@ -14,7 +14,7 @@ A fortune-stick page in Traditional Chinese and English. Answer a few questions,
 - [Leave a comment](https://github.com/sthsci/fortune-cards/issues/new?template=comment.yml)
 - [Suggest something to make together](https://github.com/sthsci/fortune-cards/issues/new?template=collaborate.yml), or open a pull request
 
-Chinese or English, either is fine. You need a GitHub account.
+Chinese, English or French, any of them is fine. You need a GitHub account.
 
 ## The seven series
 
@@ -48,14 +48,14 @@ Then open `http://localhost:8774`.
 
 - `index.html`, `style.css`, `app.js`: the page, the draw and the share links
 - `deck.js`, `back.js`: the Chinese words on the fronts and backs, and the references
-- `en.js`: the English words on the cards; `words.js`: the page's own text in both languages
+- `en.js`, `fr.js`: the English and French words on the cards; `words.js`: the page's own text in all three languages
 - `card.js`, `gif.js`, `video.js`: drawing a card and saving it as a GIF or an MP4
 - `mol.js`, `grow.js`, `nano.js`, `umap.js`, `lines.js`: the pictures
 - `astro.js`: sun sign and moon phase from the birthday
 - `data.js`, `seals.js`, `mol/`, `cells/`: structures, cell maps and character shapes
-- `cards/`, `cards/en/`: thumbnails
+- `cards/`, `cards/en/`, `cards/fr/`: thumbnails
 - `fonts/`: the typefaces, cut down to the characters used here
-- `s/`: one small page per stick, so that a shared link shows a title and a picture in chat apps. Written by `node scripts/pages.mjs`
+- `s/`, `s/en/`, `s/fr/`: one small page per stick, so that a shared link shows a title and a picture in chat apps. Written by `node scripts/pages.mjs`
 - `scripts/stamp.mjs`: run it after changing any script or stylesheet, so browsers load the new version at once
 
 ## Sharing

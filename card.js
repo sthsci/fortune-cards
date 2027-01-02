@@ -1,7 +1,7 @@
 // One canvas per card, so what is on screen is what gets saved.
 'use strict';
 const CW = 1080, CH = 1440, SONG = '"FC Song","Noto Serif TC","Songti TC","PMingLiU",serif', MATH = '"FC Stix","STIX Two Text","STIX Two Math","Times New Roman",serif', KAI = '"FC Kai","LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif';
-const LATIN = '"FC Latin",' + SONG; // English text: the same face with narrow quote marks
+const LATIN = '"FC Latin",' + SONG; // English and French text: the same face with narrow quote marks
 const ease = t => 1 - (1 - t) ** 3;
 
 class Structure { // a PDB entry: drawn from its first residue to its last while it turns into place
@@ -20,7 +20,7 @@ class Card {
   }
   static async fonts(k) {
     if (k.name) await Card.rare(k.name);
-    const d = SETS[k.set].deck[k.i], t = SETS.map(s => s.name).join('') + Object.values(d).join('') + BACK[d.set + (d.i + 1)].join('') + k.name + EN[d.set + (d.i + 1)].join('') + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,’·第一二三四五六七八九十籤宜忌日在月近細胞基因篆書反應擴散圖靈斑頂點模型PDB' + Astro.SIGNS.join('') + Astro.PHASES.join(''), m = '∂∇∑√′−·()[]{}=+0123456789.,/kexplnabcdhnpqrstuvyzABCDEFGIKLNPRSTΓΛΔαφχκμσℓ∥≠∝₀';
+    const d = SETS[k.set].deck[k.i], t = SETS.map(s => s.name).join('') + Object.values(d).join('') + BACK[d.set + (d.i + 1)].join('') + k.name + Object.values(TEXTS).map(x => x[d.set + (d.i + 1)].join('')).join('') + Object.values(FRNAME).flat().join('') + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,’·第一二三四五六七八九十籤宜忌日在月近細胞基因篆書反應擴散圖靈斑頂點模型PDB' + Astro.SIGNS.join('') + Astro.PHASES.join(''), m = '∂∇∑√′−·()[]{}=+0123456789.,/kexplnabcdhnpqrstuvyzABCDEFGIKLNPRSTΓΛΔαφχκμσℓ∥≠∝₀';
     return Promise.race([Promise.all([...[`900 80px ${SONG}`, `600 30px ${SONG}`, `600 30px "FC Latin"`, `900 30px "FC Latin"`, `400 40px ${KAI}`, `700 40px ${KAI}`].map(f => document.fonts.load(f, t)), ...[`500 30px ${MATH}`, ...(d.set in EQ ? [`italic 500 30px ${MATH}`] : [])].map(f => document.fonts.load(f, m + Card.refs(d).flat().join('')))]), new Promise(r => setTimeout(r, 6000))]).catch(() => 0);
   }
   constructor(k, cv, scale, out, d, data) { this.k = k; this.d = d; this.cv = cv; this.px = scale; cv.width = Math.round(CW * scale); cv.height = Math.round(CH * scale); this.g = cv.getContext('2d', out ? CPU : undefined); this.art = MAKE[d.set](d, k.seed, data); }
@@ -28,36 +28,39 @@ class Card {
   finish() { while (this.art.step()); return this; }
   paint() {
     const { g, k, d } = this, s = this.cv.width / CW, P = INK; g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = P.paper; g.fillRect(0, 0, CW, CH); FRAME[d.set](g, P);
-    const eq = EQ[d.set], [S, ax, ay] = { u: [572, 134, 398], g: [652, 92, 362] }[d.set] || (eq ? [684, 84, 336] : [744, 84, 368]); g.save(); g.translate(ax, ay); g.scale(S / 1000, S / 1000); this.art.paint(g, P, S * s); g.restore();
+    const e = latin(d), eq = EQ[d.set], [S, ax, ay] = e ? { u: [540, 270, 462], g: [590, 245, 430] }[d.set] || (eq ? [592, 244, 432] : [676, 202, 436]) : { u: [572, 134, 398], g: [652, 92, 362] }[d.set] || (eq ? [684, 84, 336] : [744, 84, 368]); g.save(); g.translate(ax, ay); g.scale(S / 1000, S / 1000); this.art.paint(g, P, S * s); g.restore();
     g.textBaseline = 'middle'; g.textAlign = 'center'; const col = (t, x, y, gap) => [...t].forEach((c, i) => g.fillText(c, x, y + (i + .5) * gap)), fit = (t, f, px, max) => { do g.font = f.replace('$', px); while (g.measureText(t).width > max && --px > 18); };
-    g.fillStyle = P.ink; const tl = [...d.t].length, tp = [, , 208, 184, 150][tl]; g.font = `900 ${tp}px ${SONG}`; col(d.t, 992 - tp / 2, 96, tp * 1.05);
-    g.font = `400 54px ${KAI}`; const vx = 992 - tp - 56; col(d.a, vx, 104, 61); col(d.b, vx - 74, 104 + 61, 61); g.fillStyle = P.main; g.font = `600 25px ${SONG}`; col(d.src, vx - 130, 108, 29);
-    const e = english(d); // the verse in English goes in the corner the Chinese leaves free
-    if (e) { const room = vx - 263, y = k.name ? 264 : 192; g.textAlign = 'left'; g.fillStyle = P.ink; fit(e[0], `900 $px ${LATIN}`, 46, room); g.fillText(e[0], 96, y); g.font = `600 27px ${LATIN}`; words(g, e[1], room).forEach((t, i) => g.fillText(t, 96, y + 46 + i * 35)); g.fillStyle = P.main; }
-    g.textAlign = 'left'; g.font = `600 30px ${SONG}`; g.fillText(`${SETS[k.set].name}　${nth(d.i)}`, 96, 124); if (k.name) { g.fillStyle = P.ink; fit(k.name, `400 $px ${KAI}`, 66, 450); g.fillText(k.name, 94, 192); }
+    // the title and the couplet: down the right-hand side in Chinese. In other languages they lead from the left, and the Chinese keeps a narrow column
+    const tl = [...d.t].length, tp = (e ? [, , 92, 86, 74] : [, , 208, 184, 150])[tl], vp = e ? 34 : 54, vg = e ? 38 : 61, vx = 992 - tp - (e ? 30 : 56); g.fillStyle = P.ink; g.font = `900 ${tp}px ${SONG}`; col(d.t, 992 - tp / 2, 96, tp * 1.05);
+    g.font = `400 ${vp}px ${KAI}`; col(d.a, vx, 104, vg); col(d.b, vx - (e ? 46 : 74), 104 + vg, vg); g.fillStyle = P.main; g.font = `600 ${e ? 19 : 25}px ${SONG}`; col(d.src, vx - (e ? 84 : 130), 108, e ? 22 : 29);
+    if (e) {
+      const top = k.name ? 236 : 164, w = vx - 84 - 24 - 96, h = 440 - top; let px = 104, A, B, q; do { px -= 2; q = Math.max(31, Math.min(36, px * .44)); g.font = `900 ${px}px ${LATIN}`; A = even(g, e[0], w); const wide = Math.max(...A.map(t => g.measureText(t).width)); g.font = `600 ${q}px ${LATIN}`; B = even(g, e[1], w); if (wide <= w && A.length < 3 && A.length * px * 1.04 + 16 + B.length * q * 1.3 <= h) break; } while (px > 40);
+      g.textAlign = 'left'; g.fillStyle = P.ink; g.font = `900 ${px}px ${LATIN}`; A.forEach((t, i) => g.fillText(t, 94, top + px * 1.04 * (i + .5))); g.font = `600 ${q}px ${LATIN}`; B.forEach((t, i) => g.fillText(t, 96, top + A.length * px * 1.04 + 16 + q * 1.3 * (i + .5))); g.fillStyle = P.main;
+    }
+    g.textAlign = 'left'; g.font = `600 30px ${SONG}`; g.fillText(`${series(SETS[k.set])}　${nth(d.i)}`, 96, 124); if (k.name) { g.fillStyle = P.ink; fit(k.name, `400 $px ${KAI}`, e ? 60 : 66, 450); g.fillText(k.name, 94, 192); }
     if (eq) { // the model's equations, then its parameters as the picture uses them
       g.fillStyle = P.ink; const { eq: [a, b], p } = eq(this.art, d), m = this.art; let z = 33; while (z > 24 && math(g, a, 0, 0, z, 1) + (b ? math(g, b, 0, 0, z, 1) + 30 : 0) > 884) z--; math(g, a, 98, 1053, z); if (b) math(g, b, 982 - math(g, b, 0, 0, z, 1), 1053, z);
       let y = 27, w; do w = p.map(([r, , w]) => math(g, w || r, 0, 0, y, 1)); while (w.reduce((a, b) => a + b) > 884 - 22 * (p.length - 1) && --y > 19); let x = 98; const gap = (884 - w.reduce((a, b) => a + b)) / (p.length - 1); p.forEach(([r], q) => { math(g, r, x, 1112, y); x += w[q] + gap; });
     }
     g.fillStyle = P.main; g.fillRect(74, 1138, CW - 148, 2);
-    (e ? [['Do', e[2], 1190, 30], ['Don’t', e[3], 1264, 21]] : [['宜', d.yi, 1190, 38], ['忌', d.ji, 1264, 38]]).forEach(([w, t, y, z], i) => { g.fillStyle = i ? P.ink : P.main; g.beginPath(); g.arc(130, y, 32, 0, TAU); g.fill(); g.fillStyle = P.paper; g.textAlign = 'center'; g.font = `900 ${z}px ${e ? LATIN : SONG}`; g.fillText(w, 130, y); g.textAlign = 'left'; g.fillStyle = P.ink; fit(t, `600 $px ${e ? LATIN : SONG}`, 46, 640); g.fillText(t, 184, y); });
+    [[W().dos[0], e ? e[2] : d.yi, 1190], [W().dos[1], e ? e[3] : d.ji, 1264]].map(([w, t, y]) => [w, t, y, e ? w.length > 4 ? 21 : w.length > 2 ? 26 : 30 : 38]).forEach(([w, t, y, z], i) => { g.fillStyle = i ? P.ink : P.main; g.beginPath(); g.arc(130, y, 32, 0, TAU); g.fill(); g.fillStyle = P.paper; g.textAlign = 'center'; g.font = `900 ${z}px ${e ? LATIN : SONG}`; g.fillText(w, 130, y); g.textAlign = 'left'; g.fillStyle = P.ink; fit(t, `600 $px ${e ? LATIN : SONG}`, 46, 640); g.fillText(t, 184, y); });
     seal(g, d, 912, 1226, 68);
-    g.fillStyle = P.ink; g.font = `600 27px ${SONG}`; let room = 892; if (k.sign != null) { const sky = W().sky(k.sign, k.phase); g.textAlign = 'right'; g.fillText(sky, 990, 1334); room -= g.measureText(sky).width + 36; }
-    const what = Card.what(d, true); g.textAlign = 'left'; { let px = 27; while (low(g, what, 0, 0, px, 1) > room && --px > 18); low(g, what, 98, 1334, px); }
+    // the last line: what was drawn on the left, the sky at birth on the right. Long names make both a little smaller
+    const what = Card.what(d, true), sky = k.sign != null ? W().sky(k.sign, k.phase) : ''; g.textAlign = 'left'; g.fillStyle = P.ink; let px = e ? 25 : 27, sp = px; const over = () => low(g, what, 0, 0, px, 1) + (sky && low(g, sky, 0, 0, sp, 1) + 36) > 892; while (over() && px > 18) { px--; if (e) sp--; } low(g, what, 98, 1334, px); if (sky) low(g, sky, 990 - low(g, sky, 0, 0, sp, 1), 1334, sp);
   }
   static refs(d) { return [...(REF[d.set] || []), ...(REF[d.set + (d.i + 1)] || [])]; }
-  static what(d, front) { const e = english(d), name = e ? `${e[5] && d.set === 'u' && !front ? e[5] + '　' : ''}${d.en || d.what}` : d.what + (d.en && '　' + d.en), zi = e ? `Seal script 「${d.what}」, ${e[5]}` : `篆書「${d.what}」`; return { p: () => `${name}　${d.pdb}`, n: () => `${name}　${/^\d/.test(d.pdb) ? d.pdb : 'DAEDALUS'}`, r: () => `${zi}　Gray–Scott`, t: () => `${zi}　Gierer–Meinhardt`, c: () => `${zi}　Vertex model`, g: () => name, u: () => `${name}　${d.pdb === 'yu' ? 'ForceAtlas2' : 'UMAP'}` }[d.set](); }
+  static what(d, front) { const e = latin(d), name = e ? `${e[5] && d.set === 'u' && !front ? e[5] + '　' : ''}${called(d)}` : d.what + (d.en && '　' + d.en), zi = e && front ? `「${d.what}」 ${e[5]}` : e ? LANG === 'fr' ? `「${d.what}」, ${e[5]}, écriture sigillaire` : `Seal script 「${d.what}」, ${e[5]}` : `篆書「${d.what}」`; return { p: () => `${name}　${d.pdb}`, n: () => `${name}　${/^\d/.test(d.pdb) ? d.pdb : 'DAEDALUS'}`, r: () => `${zi}　Gray–Scott`, t: () => `${zi}　Gierer–Meinhardt`, c: () => `${zi}　${W().sets?.c || 'Vertex model'}`, g: () => name, u: () => `${name}　${d.pdb === 'yu' ? 'ForceAtlas2' : 'UMAP'}` }[d.set](); }
   // the back: the whole stanza in columns from the right with the card's own couplet in red, then plain background if there is any, then the papers
   static back(k, cv, scale) {
-    const d = SETS[k.set].deck[k.i], P = INK, e = english(d), [poem, zh] = BACK[d.set + (d.i + 1)], why = e ? 1 : zh; cv.width = Math.round(CW * scale); cv.height = Math.round(CH * scale); const g = cv.getContext('2d'), s = cv.width / CW; g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = P.paper; g.fillRect(0, 0, CW, CH); FRAME[d.set](g, P);
+    const d = SETS[k.set].deck[k.i], P = INK, e = latin(d), [poem, zh] = BACK[d.set + (d.i + 1)], why = e ? 1 : zh; cv.width = Math.round(CW * scale); cv.height = Math.round(CH * scale); const g = cv.getContext('2d'), s = cv.width / CW; g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = P.paper; g.fillRect(0, 0, CW, CH); FRAME[d.set](g, P);
     g.textBaseline = 'middle'; g.textAlign = 'center'; const col = (t, x, y, h) => [...t].forEach((c, i) => g.fillText(c === '・' ? '·' : c, x, y + (i + .5) * h));
-    const cols = poem.split(/(?<=[。！？])/).flatMap(q => { const c = q.split(/[，。！？]/).filter(Boolean), o = []; for (let i = 0; i < c.length; i += 2) { const q = c.slice(i, i + 2); q.join('').length > 10 ? o.push(...q.map(t => [t])) : o.push(q); } return o; }), long = Math.max(...cols.map(c => c.reduce((a, t) => a + [...t].length, 0) + (c.length - 1) * .8)), top = 196, H = why ? 642 : 900, W = 740, z = Math.min(why ? 74 : 88, H / long / 1.12, W / cols.length / 1.34), h = z * 1.12, step = Math.min(z * 1.9, (W - z) / Math.max(1, cols.length - 1)), wide = step * (cols.length - 1) + z;
+    const cols = poem.split(/(?<=[。！？])/).flatMap(q => { const c = q.split(/[，。！？]/).filter(Boolean), o = []; for (let i = 0; i < c.length; i += 2) { const q = c.slice(i, i + 2); q.join('').length > 10 ? o.push(...q.map(t => [t])) : o.push(q); } return o; }), long = Math.max(...cols.map(c => c.reduce((a, t) => a + [...t].length, 0) + (c.length - 1) * .8)), top = 196, H = why ? 642 : 900, wd = 740, z = Math.min(why ? 74 : 88, H / long / 1.12, wd / cols.length / 1.34), h = z * 1.12, step = Math.min(z * 1.9, (wd - z) / Math.max(1, cols.length - 1)), wide = step * (cols.length - 1) + z;
     g.fillStyle = P.main; g.font = `900 48px ${SONG}`; col(d.src, 946, 100, 54); seal(g, d, 946, 100 + [...d.src].length * 54 + 66, 40);
-    const x0 = 96 + (W + wide) / 2 - z / 2; cols.forEach((c, i) => { let y = top + (H - long * h) / 2; for (const t of c) { const on = t === d.a || t === d.b; g.fillStyle = on ? P.main : P.ink; g.font = `${on ? 700 : 400} ${z}px ${KAI}`; col(t, x0 - i * step, y, h); y += ([...t].length + .8) * h; } });
-    g.textAlign = 'left'; g.fillStyle = P.main; g.font = `600 30px ${SONG}`; g.fillText(`${SETS[k.set].name}　${nth(d.i)}`, 96, 124);
+    const x0 = 96 + (wd + wide) / 2 - z / 2; cols.forEach((c, i) => { let y = top + (H - long * h) / 2; for (const t of c) { const on = t === d.a || t === d.b; g.fillStyle = on ? P.main : P.ink; g.font = `${on ? 700 : 400} ${z}px ${KAI}`; col(t, x0 - i * step, y, h); y += ([...t].length + .8) * h; } });
+    g.textAlign = 'left'; g.fillStyle = P.main; g.font = `600 30px ${SONG}`; g.fillText(`${series(SETS[k.set])}　${nth(d.i)}`, 96, 124);
     const refs = Card.refs(d).map(([l, u]) => `${l}.  ${u.replace(/^https?:\/\/(www\.)?/, '')}`), y1 = 1290 - refs.length * 34;
     g.fillRect(74, why ? 880 : y1 - 24, CW - 148, 2); g.fillStyle = P.ink;
-    if (e) { const H = y1 - 20 - 906; let px = 37, A, B; do { g.font = `600 ${px}px ${LATIN}`; A = words(g, e[1], 870); B = words(g, e[4], 870); } while ((A.length + B.length + .4) * px * 1.42 > H && --px > 22); [...A, ...B].forEach((t, i) => { g.fillStyle = i < A.length ? P.main : P.ink; g.fillText(t, 98, 908 + px * 1.42 * (i + .5 + (i < A.length ? 0 : .4))); }); }
+    if (e) { const H = y1 - 20 - 906; let px = 37, A, B; do { g.font = `600 ${px}px ${LATIN}`; A = even(g, e[1], 870); B = words(g, e[4] || W().zi(d.what, e[5], W().how[d.set]), 870); } while ((A.length + B.length + .4) * px * 1.42 > H && --px > 22); [...A, ...B].forEach((t, i) => { g.fillStyle = i < A.length ? P.main : P.ink; g.fillText(t, 98, 908 + px * 1.42 * (i + .5 + (i < A.length ? 0 : .4))); }); }
     else if (why) { const H = y1 - 20 - 906; let px = 42, L; do { g.font = `600 ${px}px ${SONG}`; L = wrap(g, why, 852); } while (L.length * px * 1.62 > H && --px > 26); L.forEach((t, i) => low(g, t, 98, 908 + px * 1.62 * (i + .5), px)); }
     refs.forEach((t, i) => { let z = 25; do g.font = `500 ${z}px ${MATH}`; while (g.measureText(t).width > 884 && --z > 15); g.fillStyle = P.main; g.fillText(t, 98, y1 + 34 * (i + .5)); }); g.fillStyle = P.ink;
     let q = 27; const what = Card.what(d); while (low(g, what, 0, 0, q, 1) > 884 && --q > 18); low(g, what, 98, 1334, q);
@@ -70,9 +73,11 @@ const ROUND = { p: 1, n: 1, g: 1 }, MAKE = {
   t: (d, s) => new Turing(d.what, s, { 羽: { n: 260, fit: .84 }, 虎: { n: 240, fit: .78 } }[d.what]),
 };
 // one line of text in the book face; subscript digits are missing from the font, so they are set small and low
-function low(g, t, x0, y, px, dry) { let x = x0; for (const q of t.split(/([₀-₉]+)/)) { if (!q) continue; const s = q[0] >= '₀' && q[0] <= '₉', u = s ? [...q].map(c => c.charCodeAt(0) - 0x2080).join('') : q; g.font = `600 ${s ? px * .66 : px}px ${SONG}`; if (!dry) g.fillText(u, x, s ? y + px * .24 : y); x += g.measureText(u).width; } return x - x0; }
+function low(g, t, x0, y, px, dry) { let x = x0; for (const q of t.split(/([₀-₉]+)/)) { if (!q) continue; const s = q[0] >= '₀' && q[0] <= '₉', u = s ? [...q].map(c => c.charCodeAt(0) - 0x2080).join('') : q; g.font = `600 ${s ? px * .66 : px}px ${LANG === 'zh' ? SONG : LATIN}`; if (!dry) g.fillText(u, x, s ? y + px * .24 : y); x += g.measureText(u).width; } return x - x0; }
 // break English text into lines
 function words(g, t, w) { const L = []; for (const u of t.split(' ').filter(Boolean)) { const l = L.length ? L[L.length - 1] + ' ' + u : u; if (L.length && g.measureText(l).width <= w) L[L.length - 1] = l; else L.push(u); } return L; }
+// the same number of lines, but of about the same length, so no word is left alone on the last one
+function even(g, t, w) { const L = words(g, t, w); if (L.length < 2) return L; let a = w * .4, b = w; while (b - a > 2) { const m = (a + b) / 2, q = words(g, t, m); if (q.length > L.length || q.some(l => g.measureText(l).width > m)) a = m; else b = m; } return words(g, t, b); }
 // break Chinese text into lines; Latin words stay whole and no line starts with a closing mark
 function wrap(g, t, w) { const U = t.match(/[A-Za-z0-9α-ωΑ-Ω₀-₉.,%–{}×°-]+|./gu), L = ['']; for (const u of U) { const l = L[L.length - 1]; if (g.measureText(l + u).width <= w || /^[，。、；：！？」）]$/.test(u)) L[L.length - 1] += u; else if (/^[「（]$/.test(u)) L.push(u); else if (/[「（]$/.test(l)) { L[L.length - 1] = l.slice(0, -1); L.push(l.slice(-1) + u); } else L.push(u.trimStart()); } return L; }
 
